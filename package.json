@@ -1,0 +1,27 @@
+{
+  "name": "node-profiling-lab",
+  "version": "1.0.0",
+  "description": "A deliberately slow / leaky Node.js app for learning how to profile Node.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "start:inspect": "node --inspect src/server.js",
+    "start:cpu-prof": "node --cpu-prof --cpu-prof-dir=profiles src/server.js",
+    "start:heap-prof": "node --heap-prof --heap-prof-dir=profiles src/server.js",
+    "start:heapsnapshot": "node --heapsnapshot-signal=SIGUSR2 --diagnostic-dir=profiles src/server.js",
+    "start:trace-gc": "node --trace-gc src/server.js",
+    "load": "node scripts/load.js",
+    "bench": "node src/bench.js",
+    "bench:cpu-prof": "node --cpu-prof --cpu-prof-dir=profiles src/bench.js",
+    "bench:heap-prof": "node --heap-prof --heap-prof-dir=profiles src/bench.js",
+    "bench:trace-gc": "node --trace-gc src/bench.js",
+    "bench:trace-deopt": "node --trace-deopt src/bench.js",
+    "bench:prof": "node --prof src/bench.js",
+    "list": "node src/bench.js --list",
+    "gc-summary": "node scripts/gc-summary.js"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+profiles/*
+!profiles/.gitkeep
+*.cpuprofile
+*.heapprofile
+*.heapsnapshot
+isolate-*.log
+.idea
